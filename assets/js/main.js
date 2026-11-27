@@ -269,9 +269,9 @@
   if (domains) {
     const D2 = [
       ["brick", "Fintech & trading", ["markets-assistant", "trader-coach", "reconciliation-engine", "governed-trading", "cdc-warehouse", "travel-rule"]],
-      ["mustard", "Marketplaces & e-commerce", ["incident-investigator", "brief-search", "funnel-detective", "listing-radar", "influencer-predictor"]],
+      ["mustard", "Retail & e-commerce", ["retail-demand", "incident-investigator", "brief-search", "funnel-detective", "listing-radar", "influencer-predictor"]],
       ["sage", "Healthcare & pharma", ["fhir-summariser", "pv-intake-agent", "label-intelligence", "biomedical-mcp", "prior-auth-agent", "clinical-trial-matching", "pharmadash", "payer-claims-risk", "denialguard", "insurer-benchmark", "devicewatch", "fair-targets", "sfda-drug-prices"]],
-      ["slate", "Operations & supply chain", ["flight-ops", "delivery-ops", "retail-demand"]]
+      ["slate", "Operations & logistics", ["flight-ops", "delivery-ops"]]
     ];
     const item = (slug) => { const p = bySlug(slug); return p ? `<a class="item" href="project.html?p=${p.slug}"><span class="k">${esc(p.code)}</span>${esc(p.title)}${(p.tracks || []).includes("agents") ? ' <span class="ai-dot" title="AI system">AI</span>' : ""}</a>` : ""; };
     domains.innerHTML = D2.map(([c, h, slugs]) => `<div class="stage-col"><div class="bar"><i style="background:var(--${c})"></i></div><p class="eyebrow">${slugs.length} projects</p><h3>${esc(h)}</h3>${slugs.map(item).join("")}</div>`).join("");
