@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept map · Asfiya Tehmeen</title>
+<meta name="description" content="AI engineering, evaluation, ML and data-engineering concepts, each linked to the projects where Asfiya Tehmeen applied them.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,400..900,0..100,0..1;1,9..144,400..700,0..100,0..1&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261127a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="./"><b>ASFIYA_TEHMEEN</b> · 2026</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="./#work">Work</a>
+      <a href="concepts.html" aria-current="page">Concepts</a>
+      <a href="./#lab">Lab</a>
+      <a href="dashboards.html">Dashboards</a>
+      <a href="notes.html">My notes</a>
+      <a href="./#experience">Experience</a>
+      <a href="./#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="frame" aria-labelledby="h">
+  <div class="frame-head"><span>Frame / Concept_map</span><span>Asfiya_Tehmeen · 2026</span></div>
+  <p class="eyebrow">Design_system / <span id="c-total"></span> concepts · applied, not just studied</p>
+  <h1 id="h" style="font-family:var(--f-display);font-weight:800;font-size:clamp(34px,5.4vw,58px);line-height:1.05;margin:0 0 14px">Concept map</h1>
+  <p class="lede" style="max-width:74ch;margin:0 0 22px">The ideas behind modern AI and data systems: what each one is, the trade-off worth knowing, and where I've actually used it. Every "used in" link goes to a project's case study.</p>
+
+  <div class="cbar">
+    <label class="sr-only" for="c-search">Search concepts</label>
+    <input id="c-search" type="search" placeholder="Search: RAG, leakage, CDC, guardrails…" autocomplete="off">
+    <div class="dash-filter" id="c-filter" role="group" aria-label="Filter by category"></div>
+  </div>
+  <p class="notes-empty" id="c-none" hidden>No concepts match.</p>
+  <div id="c-list"></div>
+
+  <div class="frame-foot"><span class="live">Live · Version 01</span><span><a class="link-arrow" href="./#work">Case studies</a></span></div>
+</section>
+</main>
+
+<footer class="site-foot"><div class="inner"><span>© 2026 Asfiya Tehmeen</span><span class="live">Live · Version 01</span></div></footer>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Viewer"></div>
+<script src="assets/js/data.js?v=20261127a"></script>
+<script src="assets/js/main.js?v=20261127a"></script>
+<script src="assets/js/concepts.js?v=20261127a"></script>
+<script>
+(function () {
+  const K = window.CONCEPTS || [], P = window.PROJECTS || [], esc = window.esc;
+  const bySlug = (s) => P.find((p) => p.slug === s);
+  const list = document.getElementById("c-list"), bar = document.getElementById("c-filter"), q = document.getElementById("c-search"), none = document.getElementById("c-none");
+  document.getElementById("c-total").textContent = String(K.reduce((n, c) => n + c.items.length, 0));
+  let cat = "All";
+  const cats = ["All", ...K.map((c) => c.cat)];
+  function render() {
+    const f = q.value.trim().toLowerCase();
+    bar.innerHTML = cats.map((c) => `<button type="button" aria-pressed="${c === cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+    let shown = 0;
+    list.innerHTML = K.filter((c) => cat === "All" || c.cat === cat).map((c) => {
+      const items = c.items.filter((i) => !f || (i.t + " " + i.d + " " + i.why).toLowerCase().includes(f));
+      shown += items.length;
+      if (!items.length) return "";
+      return `<section class="ccat"><h2 class="ccat-h"><span class="sw ${esc(c.color)}"></span>${esc(c.cat)} <span class="n">${items.length}</span></h2>
+        <div class="cgrid">${items.map((i) => `<article class="concept" id="${esc(i.id)}">
+          <h3>${esc(i.t)}</h3>
+          <p class="cdef">${esc(i.d)}</p>
+          <p class="cwhy"><span>Interview angle</span>${esc(i.why)}</p>
+          <div class="cuse"><span class="lab">Used in</span><ul>${i.use.map(([slug, note]) => { const p = bySlug(slug); return p ? `<li><a href="project.html?p=${esc(slug)}"><b>${esc(p.title)}</b><small>${esc(note)}</small></a></li>` : ""; }).join("")}</ul></div>
+        </article>`).join("")}</div></section>`;
+    }).join("");
+    none.hidden = shown > 0;
+  }
+  bar.addEventListener("click", (e) => { const b = e.target.closest("[data-c]"); if (!b) return; cat = b.getAttribute("data-c"); render(); });
+  q.addEventListener("input", render);
+  render();
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (id) { const el = document.getElementById(id); if (el) { el.classList.add("flash"); el.scrollIntoView({ block: "center" }); } }
+})();
+</script>
+</body>
+</html>
