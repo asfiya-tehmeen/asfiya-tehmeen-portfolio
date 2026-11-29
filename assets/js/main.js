@@ -119,7 +119,7 @@
   /* ---- comment threads (questions) ---- */
   const threads = document.getElementById("threads");
   if (threads) {
-    const FEATURED = ["markets-assistant", "incident-investigator", "brief-search", "trader-coach", "fhir-summariser", "flight-ops", "cdc-warehouse", "funnel-detective", "listing-radar", "payer-claims-risk", "devicewatch", "denialguard"];
+    const FEATURED = ["funnel-detective", "listing-radar", "payer-claims-risk", "retail-demand", "devicewatch", "denialguard", "flight-ops", "cdc-warehouse", "markets-assistant", "brief-search", "trader-coach", "incident-investigator"];
     const qs = FEATURED.map(bySlug).filter((p) => p && p.question);
     const qc = document.getElementById("q-count"); if (qc) qc.textContent = String(qs.length);
     const state = (s) => s === "shipped" ? ["resolved", "Resolved"] : s === "running" ? ["testing", "Testing now"] : ["open", "Early answer"];
@@ -144,8 +144,8 @@
   const grid = document.getElementById("project-grid");
   if (grid) {
     const tabs = document.getElementById("work-tabs");
-    const groups = [["agents", "AI agents & LLM systems"], ["data", "Data engineering"], ["ml", "ML & product analytics"], ["health", "Healthcare"], ["all", "All"]];
-    let cur = "agents";
+    const groups = [["analytics", "Analytics & ML"], ["data", "Data engineering"], ["agents", "AI agents & LLM systems"], ["health", "Healthcare"], ["all", "All"]];
+    let cur = "analytics";
     try { const s = sessionStorage.getItem("work-tab"); if (s && groups.some((g) => g[0] === s)) cur = s; } catch (e) {}
     const card = (p) => {
       const t = thumbFor(p);
@@ -240,7 +240,7 @@
   }
   const preview = document.getElementById("dash-preview");
   if (preview) {
-    const pick = [0, 2, 5, 7, 9, 12].filter((i) => D[i]);
+    const pick = [0, 9, 10, 2, 4, 5].filter((i) => D[i]);
     preview.innerHTML = pick.map((i) => dashCard(D[i], i)).join("");
     bindOpen(preview);
   }
